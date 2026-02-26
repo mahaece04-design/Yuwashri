@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retailer Dashboard - Yuva Blockchain</title>
+    <link rel="stylesheet" href="dashboard-styles.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Crect fill='%2337B7C3' width='40' height='40' rx='8'/%3E%3Ctext x='50%25' y='50%25' font-size='24' font-weight='bold' fill='white' text-anchor='middle' dominant-baseline='middle'%3EYB%3C/text%3E%3C/svg%3E" alt="Logo">
+                <span>Yuva</span>
+            </div>
+
+                <ul class="nav-menu">
+                <li><a href="#" class="nav-link active" onclick="switchTab(event, 'dashboard')">📊 Dashboard</a></li>
+                <li><a href="#" class="nav-link" onclick="switchTab(event, 'marketplace')">🛒 Marketplace</a></li>
+                <li><a href="#" class="nav-link" onclick="switchTab(event, 'add-product')">➕ Add Product</a></li>
+                <li><a href="#" class="nav-link" onclick="switchTab(event, 'my-orders')">📦 My Orders</a></li>
+                <li><a href="#" class="nav-link" onclick="switchTab(event, 'inventory')">📊 Inventory</a></li>
+                <li><a href="#" class="nav-link" onclick="switchTab(event, 'blockchain')">⛓️ Blockchain</a></li>
+                <li><a href="#" class="nav-link" onclick="switchTab(event, 'profile')">👤 Profile</a></li>
+                <li><a href="storage-management.html" class="nav-link">💾 Storage</a></li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <button class="btn btn-logout" onclick="logout()">🚪 Logout</button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Top Header -->
+            <header class="top-header">
+                <div class="header-left">
+                    <h1 id="pageTitle">Dashboard</h1>
+                </div>
+                <div class="header-right">
+                    <div class="user-info">
+                        <span id="userName">Welcome</span>
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Ccircle fill='%2337B7C3' cx='20' cy='20' r='20'/%3E%3Ctext x='50%25' y='50%25' font-size='20' font-weight='bold' fill='white' text-anchor='middle' dominant-baseline='middle'%3E🏪%3C/text%3E%3C/svg%3E" alt="User">
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-area">
+                <!-- Dashboard Tab -->
+                <div id="dashboard" class="tab-content active">
+                    <div class="dashboard-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">🛒</div>
+                            <div class="stat-info">
+                                <h4>Total Orders</h4>
+                                <p id="totalOrders">0</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">�</div>
+                            <div class="stat-info">
+                                <h4>Sales to Consumers</h4>
+                                <p id="totalSales">0</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">�📦</div>
+                            <div class="stat-info">
+                                <h4>Pending Orders</h4>
+                                <p id="pendingOrders">0</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">💰</div>
+                            <div class="stat-info">
+                                <h4>Wallet Balance</h4>
+                                <p id="walletBalance">₹0</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">📈</div>
+                            <div class="stat-info">
+                                <h4>Total Spent</h4>
+                                <p id="totalSpent">₹0</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="recent-orders">
+                        <h3>Recent Orders</h3>
+                        <div id="recentOrdersList" class="orders-list">
+                            <p class="empty-state">No orders yet</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Marketplace Tab -->
+                <div id="marketplace" class="tab-content">
+                    <div style="margin-bottom: 1.5rem;">
+                        <label for="searchProducts">Search Products</label>
+                        <input type="text" id="searchProducts" placeholder="Search products by name or farm..." style="width: 100%; padding: 0.8rem; border: 1px solid #e0e0e0; border-radius: 8px;">
+                    </div>
+                    <div id="marketplaceProducts" class="products-grid">
+                        <p class="empty-state">Loading products...</p>
+                    </div>
+                </div>
+
+                <!-- My Orders Tab -->
+                <div id="my-orders" class="tab-content">
+                    <div id="myOrdersList" class="orders-list">
+                        <p class="empty-state">No orders placed yet</p>
+                    </div>
+                </div>
+
+                <!-- Inventory Tab -->
+                <div id="inventory" class="tab-content">
+                    <div id="inventoryList" class="products-grid">
+                        <p class="empty-state">No inventory items yet. Purchase products from marketplace!</p>
+                    </div>
+                </div>
+
+                <!-- Add Product (Retailer listing) Tab -->
+                <div id="add-product" class="tab-content">
+                    <div class="form-card">
+                        <h3>List Manufactured Product for Retail</h3>
+                        <form id="retailerAddProductForm">
+                            <div class="form-group">
+                                <label for="manufacturedSelect">Choose Manufactured Product *</label>
+                                <select id="manufacturedSelect" required>
+                                    <option value="">Loading...</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="retailerPrice">Selling Price per kg (₹) *</label>
+                                <input type="number" id="retailerPrice" required placeholder="e.g., 220">
+                            </div>
+                            <div class="form-group">
+                                <label for="retailerQty">Stock Quantity (kg) *</label>
+                                <input type="number" id="retailerQty" required placeholder="e.g., 50">
+                            </div>
+                            <div class="form-group">
+                                <label for="retailerDesc">Description</label>
+                                <textarea id="retailerDesc" placeholder="Optional description for consumers"></textarea>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">Create Retail Listing</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Blockchain Tab -->
+                <div id="blockchain" class="tab-content">
+                    <div class="blockchain-container">
+                        <h3>Blockchain Transactions</h3>
+                        <div id="blockchainList" class="blockchain-list">
+                            <p class="empty-state">No blockchain transactions</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Profile Tab -->
+                <div id="profile" class="tab-content">
+                    <div class="form-card">
+                        <h3>My Profile</h3>
+                        <div class="profile-info">
+                            <div class="info-group">
+                                <label>Name</label>
+                                <p id="profileName"></p>
+                            </div>
+                            <div class="info-group">
+                                <label>Email</label>
+                                <p id="profileEmail"></p>
+                            </div>
+                            <div class="info-group">
+                                <label>Business Location</label>
+                                <p id="profileLocation"></p>
+                            </div>
+                            <div class="info-group">
+                                <label>Account Type</label>
+                                <p id="profileRole">🏪 Retailer</p>
+                            </div>
+                            <div class="info-group">
+                                <label>Member Since</label>
+                                <p id="profileDate"></p>
+                            </div>
+
+                            <div class="wallet-section">
+                                <h4>Wallet Information</h4>
+                                <div class="wallet-info">
+                                    <div class="wallet-item">
+                                        <span>Current Balance:</span>
+                                        <strong id="walletBalanceProfile">₹0</strong>
+                                    </div>
+                                    <div class="wallet-item">
+                                        <span>Total Spent:</span>
+                                        <strong id="totalSpentProfile">₹0</strong>
+                                    </div>
+                                </div>
+                                <div id="walletTransactions" class="transactions-list"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Order Placement Modal -->
+                <div id="orderModal" class="modal modal-hidden" onclick="handleModalClick(event)">
+                    <div class="modal-content" onclick="event.stopPropagation()">
+                        <div class="modal-header">
+                            <h3>Place Order</h3>
+                            <button class="modal-close" onclick="closeOrderModal()">&times;</button>
+                        </div>
+                        <form id="orderForm" onsubmit="submitOrder(event)">
+                            <div class="form-group">
+                                <label>Product</label>
+                                <p id="orderProductName"></p>
+                            </div>
+                            <div class="form-group">
+                                <label>Farmer</label>
+                                <p id="orderFarmerName"></p>
+                            </div>
+                            <div class="form-group">
+                                <label>Unit Price</label>
+                                <p id="orderUnitPrice"></p>
+                            </div>
+                            <div class="form-group">
+                                <label for="orderQuantity">Quantity (kg) *</label>
+                                <input type="number" id="orderQuantity" min="1" required placeholder="Enter quantity">
+                                <small id="availableQty"></small>
+                                <small id="totalCost"></small>
+                            </div>
+                            <div class="form-group">
+                                <label for="orderAddress">Delivery Address *</label>
+                                <textarea id="orderAddress" required placeholder="Enter your warehouse/distribution center address"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="orderPhone">Contact Phone Number *</label>
+                                <input type="tel" id="orderPhone" required placeholder="+91 9876543210" value="">
+                                <small>Phone number for order coordination and delivery updates</small>
+                            </div>
+                            <div class="form-actions">
+                                <button type="button" class="btn" onclick="closeOrderModal()">Cancel</button>
+                                <button type="submit" class="btn btn-primary">Place Order</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script src="dashboard-common.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+    <script src="qr-utilities.js"></script>
+    <script src="retailer-dashboard.js"></script>
+</body>
+</html>

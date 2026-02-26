@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Yuva Blockchain</title>
+    <link rel="stylesheet" href="auth-styles.css">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='50' viewBox='0 0 50 50'%3E%3Crect fill='%2337B7C3' width='50' height='50' rx='10'/%3E%3Ctext x='50%25' y='50%25' font-size='30' font-weight='bold' fill='white' text-anchor='middle' dominant-baseline='middle'%3EYB%3C/text%3E%3C/svg%3E" alt="Yuva Blockchain">
+                <h1>Yuva Blockchain</h1>
+                <p>Agricultural Supply Chain</p>
+            </div>
+
+            <h2>Create Account</h2>
+            <p class="auth-description">Join our blockchain-powered agricultural network</p>
+
+            <form id="signupForm" class="auth-form">
+                <div class="form-group">
+                    <label for="name">Full Name *</label>
+                    <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                    <span class="error-message" id="nameError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" placeholder="your@example.com" required>
+                    <span class="error-message" id="emailError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number *</label>
+                    <input type="tel" id="phone" name="phone" placeholder="+91 9876543210" required>
+                    <span class="error-message" id="phoneError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="role">Account Type *</label>
+                    <select id="role" name="role" required onchange="updateRoleFields()">
+                        <option value="">Select your role...</option>
+                        <option value="farmer">🌾 Farmer / Producer</option>
+                        <option value="distributor">🚚 Distributor / Logistics</option>
+                        <option value="retailer">🏪 Retailer / Shop Owner</option>
+                        <option value="consumer">👤 Consumer / Buyer</option>
+                    </select>
+                    <span class="error-message" id="roleError"></span>
+                </div>
+
+                <div class="form-group" id="farmNameGroup" style="display: none;">
+                    <label for="farmName">Farm/Business Name *</label>
+                    <input type="text" id="farmName" name="farmName" placeholder="Enter your farm or business name">
+                    <span class="error-message" id="farmNameError"></span>
+                </div>
+
+                <div class="form-group" id="factoryNameGroup" style="display: none;">
+                    <label for="factoryName">Factory Name *</label>
+                    <input type="text" id="factoryName" name="factoryName" placeholder="Enter your manufacturing factory name">
+                    <span class="error-message" id="factoryNameError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Address / Location *</label>
+                    <input type="text" id="address" name="address" placeholder="City, State, Country" required>
+                    <span class="error-message" id="addressError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password *</label>
+                    <div class="password-input-group">
+                        <input type="password" id="password" name="password" placeholder="Create a strong password" required>
+                        <button type="button" class="toggle-password" onclick="togglePassword()">👁️</button>
+                    </div>
+                    <span class="error-message" id="passwordError"></span>
+                    <div class="password-strength">
+                        <div class="strength-bar" id="strengthBar"></div>
+                        <small id="strengthText"></small>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password *</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Re-enter your password" required>
+                    <span class="error-message" id="confirmPasswordError"></span>
+                </div>
+
+                <div class="form-group checkbox">
+                    <input type="checkbox" id="terms" name="terms" required>
+                    <label for="terms">I agree to the Terms & Conditions and Privacy Policy</label>
+                    <span class="error-message" id="termsError"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+            </form>
+
+            <div class="auth-footer">
+                <p>Already registered? <a href="login.html">Log in here</a></p>
+                <p class="back-home"><a href="index.html">← Back to Home</a></p>
+            </div>
+        </div>
+
+        <div class="auth-side">
+            <div class="side-content">
+                <h3>Why Join Yuva Blockchain?</h3>
+                <div class="benefit">
+                    <span class="benefit-icon">✓</span>
+                    <div>
+                        <h4>Complete Transparency</h4>
+                        <p>Track products from farm to consumer in real-time</p>
+                    </div>
+                </div>
+                <div class="benefit">
+                    <span class="benefit-icon">✓</span>
+                    <div>
+                        <h4>Secure Transactions</h4>
+                        <p>Blockchain-backed smart contracts for all trades</p>
+                    </div>
+                </div>
+                <div class="benefit">
+                    <span class="benefit-icon">✓</span>
+                    <div>
+                        <h4>Fair Pricing</h4>
+                        <p>Direct access between stakeholders without middlemen</p>
+                    </div>
+                </div>
+                <div class="benefit">
+                    <span class="benefit-icon">✓</span>
+                    <div>
+                        <h4>Instant Payments</h4>
+                        <p>Automated payment execution upon order confirmation</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script>
+        console.log('Signup form script starting...');
+        const signupForm = document.getElementById('signupForm');
+        console.log('Form element:', signupForm);
+        console.log('Auth object:', typeof auth !== 'undefined' ? 'Loaded' : 'NOT LOADED');
+
+        function showMessage(message, type = 'success') {
+            const div = document.createElement('div');
+            div.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: ${type === 'success' ? '#27ae60' : '#e74c3c'};
+                color: white;
+                padding: 15px 20px;
+                border-radius: 4px;
+                z-index: 9999;
+                font-weight: bold;
+            `;
+            div.textContent = message;
+            document.body.appendChild(div);
+            setTimeout(() => div.remove(), 4000);
+        }
+
+        function updateRoleFields() {
+            const role = document.getElementById('role').value;
+            const farmNameGroup = document.getElementById('farmNameGroup');
+            const factoryNameGroup = document.getElementById('factoryNameGroup');
+            const farmNameLabel = farmNameGroup.querySelector('label');
+            
+            if (role === 'farmer') {
+                farmNameLabel.textContent = 'Farm/Business Name *';
+                farmNameGroup.style.display = 'block';
+                document.getElementById('farmName').required = true;
+                factoryNameGroup.style.display = 'none';
+                document.getElementById('factoryName').required = false;
+            } else if (role === 'distributor') {
+                factoryNameGroup.style.display = 'block';
+                document.getElementById('factoryName').required = true;
+                farmNameGroup.style.display = 'none';
+                document.getElementById('farmName').required = false;
+            } else if (role === 'retailer') {
+                farmNameLabel.textContent = 'Shop/Store Name *';
+                farmNameGroup.style.display = 'block';
+                document.getElementById('farmName').required = true;
+                factoryNameGroup.style.display = 'none';
+                document.getElementById('factoryName').required = false;
+            } else {
+                farmNameGroup.style.display = 'none';
+                document.getElementById('farmName').required = false;
+                factoryNameGroup.style.display = 'none';
+                document.getElementById('factoryName').required = false;
+            }
+        }
+
+        function togglePassword() {
+            const passwordInput = document.getElementById('password');
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+            } else {
+                passwordInput.type = 'password';
+            }
+        }
+
+        function checkPasswordStrength() {
+            const password = document.getElementById('password').value;
+            const strengthBar = document.getElementById('strengthBar');
+            const strengthText = document.getElementById('strengthText');
+            
+            let strength = 0;
+            if (password.length >= 8) strength++;
+            if (/[A-Z]/.test(password)) strength++;
+            if (/[0-9]/.test(password)) strength++;
+            if (/[^a-zA-Z0-9]/.test(password)) strength++;
+
+            strengthBar.style.width = (strength * 25) + '%';
+            
+            let text = '';
+            let color = '';
+            if (strength === 0) {
+                text = 'Too weak';
+                color = '#e74c3c';
+            } else if (strength === 1) {
+                text = 'Weak';
+                color = '#e67e22';
+            } else if (strength === 2) {
+                text = 'Fair';
+                color = '#f39c12';
+            } else if (strength === 3) {
+                text = 'Good';
+                color = '#3498db';
+            } else {
+                text = 'Strong';
+                color = '#27ae60';
+            }
+
+            strengthText.textContent = text;
+            strengthBar.style.backgroundColor = color;
+        }
+
+        document.getElementById('password').addEventListener('input', checkPasswordStrength);
+
+        signupForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            console.log('Form submitted');
+
+            // Clear errors
+            document.querySelectorAll('.error-message').forEach(el => el.textContent = '');
+
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const role = document.getElementById('role').value;
+            const farmName = document.getElementById('farmName').value.trim();
+            const factoryName = document.getElementById('factoryName').value.trim();
+            const address = document.getElementById('address').value.trim();
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const terms = document.getElementById('terms').checked;
+
+            let isValid = true;
+
+            if (!name) {
+                document.getElementById('nameError').textContent = 'Name is required';
+                isValid = false;
+            }
+
+            if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                document.getElementById('emailError').textContent = 'Valid email is required';
+                isValid = false;
+            }
+
+            if (!phone || !/^\+?[\d\s-()]{10,}$/.test(phone)) {
+                document.getElementById('phoneError').textContent = 'Valid phone number is required';
+                isValid = false;
+            }
+
+            if (!role) {
+                document.getElementById('roleError').textContent = 'Please select a role';
+                isValid = false;
+            }
+
+            if (role === 'farmer' && !farmName) {
+                document.getElementById('farmNameError').textContent = 'Farm name is required';
+                isValid = false;
+            }
+
+            if (role === 'distributor' && !factoryName) {
+                document.getElementById('factoryNameError').textContent = 'Factory name is required';
+                isValid = false;
+            }
+
+            if (role === 'retailer' && !farmName) {
+                document.getElementById('farmNameError').textContent = 'Shop/Store name is required';
+                isValid = false;
+            }
+
+            if (!address) {
+                document.getElementById('addressError').textContent = 'Address is required';
+                isValid = false;
+            }
+
+            if (password.length < 8) {
+                document.getElementById('passwordError').textContent = 'Password must be at least 8 characters';
+                isValid = false;
+            }
+
+            if (password !== confirmPassword) {
+                document.getElementById('confirmPasswordError').textContent = 'Passwords do not match';
+                isValid = false;
+            }
+
+            if (!terms) {
+                document.getElementById('termsError').textContent = 'You must agree to terms and conditions';
+                isValid = false;
+            }
+
+            if (!isValid) return;
+
+            // Register user
+            console.log('Attempting to register:', { email, name, phone, role, address, farmName, factoryName });
+            const result = auth.register(email, password, name, role, address, farmName, phone, factoryName);
+            console.log('Registration result:', result);
+
+            if (result.success) {
+                console.log('Registration successful, logging in...');
+                showMessage('✓ Account created successfully! Redirecting...');
+                
+                // Login after registration
+                const loginResult = auth.login(email, password);
+                console.log('Login result:', loginResult);
+                
+                // Redirect to appropriate dashboard
+                const redirectUrl = role === 'farmer' ? 'farmer-dashboard.html' : 
+                                   role === 'distributor' ? 'distributor-dashboard.html' : 
+                                   role === 'retailer' ? 'retailer-dashboard.html' :
+                                   'consumer-dashboard.html';
+                
+                console.log('Redirecting to:', redirectUrl);
+                setTimeout(() => {
+                    window.location.href = redirectUrl;
+                }, 1500);
+            } else {
+                console.error('Registration failed:', result.message);
+                showMessage(result.message, 'error');
+                document.getElementById('emailError').textContent = result.message;
+            }
+        });
+    </script>
+</body>
+</html>

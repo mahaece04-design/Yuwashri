@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log In - Yuva Blockchain</title>
+    <link rel="stylesheet" href="auth-styles.css">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='50' viewBox='0 0 50 50'%3E%3Crect fill='%2337B7C3' width='50' height='50' rx='10'/%3E%3Ctext x='50%25' y='50%25' font-size='30' font-weight='bold' fill='white' text-anchor='middle' dominant-baseline='middle'%3EYB%3C/text%3E%3C/svg%3E" alt="Yuva Blockchain">
+                <h1>Yuva Blockchain</h1>
+                <p>Agricultural Supply Chain</p>
+            </div>
+
+            <h2>Welcome Back</h2>
+            <p class="auth-description">Log in to your account to continue</p>
+
+            <form id="loginForm" class="auth-form">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="your@example.com" required>
+                    <span class="error-message" id="emailError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="password-input-group">
+                        <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                        <button type="button" class="toggle-password" onclick="togglePassword()">👁️</button>
+                    </div>
+                    <span class="error-message" id="passwordError"></span>
+                </div>
+
+                <div class="form-group checkbox">
+                    <input type="checkbox" id="remember" name="remember">
+                    <label for="remember">Remember me</label>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">Log In</button>
+
+                <div style="text-align: right; margin-top: 0.5rem;">
+                    <a href="#" id="forgotLink" style="font-size:0.9rem; color: #2d5016;">Forgot password?</a>
+                </div>
+
+                <div id="forgotForm" style="display:none; margin-top:1rem; padding:0.75rem; background:#fcfcfc; border:1px solid #e6e6e6; border-radius:6px;">
+                    <h4 style="margin:0 0 0.5rem 0;">Reset Password</h4>
+                    <div class="form-group">
+                        <label for="forgotEmail">Email Address</label>
+                        <input type="email" id="forgotEmail" placeholder="your@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="forgotNewPassword">New Password</label>
+                        <input type="password" id="forgotNewPassword" placeholder="Enter new password">
+                    </div>
+                    <div class="form-group">
+                        <label for="forgotConfirmPassword">Confirm Password</label>
+                        <input type="password" id="forgotConfirmPassword" placeholder="Confirm new password">
+                    </div>
+                    <div style="display:flex; gap:0.5rem;">
+                        <button type="button" class="btn btn-primary" id="forgotSubmit">Reset Password</button>
+                        <button type="button" class="btn" id="forgotCancel">Cancel</button>
+                    </div>
+                    <div id="forgotMessage" style="margin-top:0.5rem; font-size:0.9rem;"></div>
+                </div>
+            </form>
+
+            <div class="auth-footer">
+                <p>Don't have an account? <a href="signup.html">Sign up here</a></p>
+                <p class="back-home"><a href="index.html">← Back to Home</a></p>
+                
+            </div>
+        </div>
+
+        <div class="auth-side">
+            <div class="side-content">
+                <h3>Access Your Dashboard</h3>
+                <div class="role-info">
+                    <div class="role-card">
+                        <h4>🌾 Farmer</h4>
+                        <ul>
+                            <li>Add new products</li>
+                            <li>Track sales</li>
+                            <li>Manage inventory</li>
+                            <li>View payments</li>
+                        </ul>
+                    </div>
+                    <div class="role-card">
+                        <h4>🚚 Distributor</h4>
+                        <ul>
+                            <li>Browse products</li>
+                            <li>Place orders</li>
+                            <li>Track shipments</li>
+                            <li>Manage purchases</li>
+                        </ul>
+                    </div>
+                    <div class="role-card">
+                        <h4>🏪 Retailer</h4>
+                        <ul>
+                            <li>Purchase from farmers</li>
+                            <li>Build inventory</li>
+                            <li>Manage orders</li>
+                            <li>Track suppliers</li>
+                        </ul>
+                    </div>
+                    <div class="role-card">
+                        <h4>👤 Consumer</h4>
+                        <ul>
+                            <li>Shop products</li>
+                            <li>Track orders</li>
+                            <li>Verify provenance</li>
+                            <li>View blockchain</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script>
+        const loginForm = document.getElementById('loginForm');
+
+        function togglePassword() {
+            const passwordInput = document.getElementById('password');
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+            } else {
+                passwordInput.type = 'password';
+            }
+        }
+
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            document.getElementById('emailError').textContent = '';
+            document.getElementById('passwordError').textContent = '';
+
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+
+            if (!email || !password) {
+                if (!email) document.getElementById('emailError').textContent = 'Email is required';
+                if (!password) document.getElementById('passwordError').textContent = 'Password is required';
+                return;
+            }
+
+            const result = auth.login(email, password);
+
+            if (result.success) {
+                const user = result.user;
+                const redirectUrl = user.role === 'farmer' ? 'farmer-dashboard.html' : 
+                                   user.role === 'distributor' ? 'distributor-dashboard.html' : 
+                                   user.role === 'retailer' ? 'retailer-dashboard.html' :
+                                   'consumer-dashboard.html';
+                
+                window.location.href = redirectUrl;
+            } else {
+                document.getElementById('passwordError').textContent = result.message;
+                document.getElementById('passwordError').style.color = '#e74c3c';
+            }
+        });
+
+        // Demo quick-login and reset functions removed
+        // Forgot password flow
+        const forgotLink = document.getElementById('forgotLink');
+        const forgotForm = document.getElementById('forgotForm');
+        const forgotEmail = document.getElementById('forgotEmail');
+        const forgotNewPassword = document.getElementById('forgotNewPassword');
+        const forgotConfirmPassword = document.getElementById('forgotConfirmPassword');
+        const forgotSubmit = document.getElementById('forgotSubmit');
+        const forgotCancel = document.getElementById('forgotCancel');
+        const forgotMessage = document.getElementById('forgotMessage');
+
+        forgotLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            forgotForm.style.display = 'block';
+            forgotEmail.value = document.getElementById('email').value || '';
+            forgotMessage.textContent = '';
+            forgotNewPassword.value = '';
+            forgotConfirmPassword.value = '';
+        });
+
+        forgotCancel.addEventListener('click', function() {
+            forgotForm.style.display = 'none';
+        });
+
+        forgotSubmit.addEventListener('click', function() {
+            const email = (forgotEmail.value || '').trim();
+            const npw = (forgotNewPassword.value || '');
+            const cpw = (forgotConfirmPassword.value || '');
+
+            forgotMessage.style.color = '#e74c3c';
+            if (!email) { forgotMessage.textContent = 'Please enter your email.'; return; }
+            if (!npw || npw.length < 6) { forgotMessage.textContent = 'New password must be at least 6 characters.'; return; }
+            if (npw !== cpw) { forgotMessage.textContent = 'Passwords do not match.'; return; }
+
+            const result = auth.resetPassword(email, npw);
+            if (result.success) {
+                forgotMessage.style.color = '#27ae60';
+                forgotMessage.textContent = 'Password updated successfully. You can now log in.';
+                // Auto-fill login password field if email matches
+                if (document.getElementById('email').value.trim() === email) {
+                    document.getElementById('password').value = npw;
+                }
+                setTimeout(() => { forgotForm.style.display = 'none'; }, 1200);
+            } else {
+                forgotMessage.textContent = result.message || 'Failed to update password.';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Storage Management - Yuva Blockchain</title>
+    <script src="hybrid-storage.js"></script>
+    <link rel="stylesheet" href="dashboard-styles.css">
+    <style>
+        .storage-section {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            border: 1px solid #e0e0e0;
+        }
+        .storage-bar {
+            background: #f0f0f0;
+            border-radius: 8px;
+            height: 30px;
+            margin: 1rem 0;
+            overflow: hidden;
+        }
+        .storage-used {
+            background: linear-gradient(90deg, #4CAF50 0%, #2E7D32 100%);
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        .product-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            margin-bottom: 0.8rem;
+            background: #fafafa;
+        }
+        .product-info {
+            flex: 1;
+        }
+        .product-info p {
+            margin: 0.3rem 0;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        .delete-btn {
+            background: #f44336;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-left: 1rem;
+        }
+        .delete-btn:hover {
+            background: #d32f2f;
+        }
+        .clear-all-btn {
+            background: #f44336;
+            padding: 0.8rem 1.5rem;
+            margin-right: 0.5rem;
+        }
+        .export-btn {
+            background: #2196F3;
+            padding: 0.8rem 1.5rem;
+        }
+        .warning {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            color: #856404;
+            padding: 1rem;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+        }
+        .success {
+            background: #d4edda;
+            border: 1px solid #28a745;
+            color: #155724;
+            padding: 1rem;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Crect fill='%2337B7C3' width='40' height='40' rx='8'/%3E%3Ctext x='50%25' y='50%25' font-size='24' font-weight='bold' fill='white' text-anchor='middle' dominant-baseline='middle'%3EYB%3C/text%3E%3C/svg%3E" alt="Logo">
+                <span>Yuva</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="javascript:history.back()" class="nav-link">← Back</a></li>
+                <li><a href="index.html" class="nav-link">🏠 Home</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Top Header -->
+            <header class="top-header">
+                <div class="header-left">
+                    <h1 id="pageTitle">💾 Storage Management</h1>
+                </div>
+            </header>
+
+            <div class="content-area">
+                <!-- Storage Usage Section -->
+                <div class="storage-section">
+                    <h3>📊 Storage Usage</h3>
+                    <div id="storageWarning"></div>
+                    <div>
+                        <p><strong>Backend:</strong> <span id="backendType">Loading...</span></p>
+                        <p><strong>Current Storage Used:</strong> <span id="storageSize">0</span> MB (out of <span id="limit">50</span> MB)</p>
+                        <div class="storage-bar">
+                            <div class="storage-used" id="storageBar" style="width: 0%;">0%</div>
+                        </div>
+                    </div>
+                    <button class="btn btn-small" onclick="refreshStorageInfo()" style="margin-top: 1rem;">🔄 Refresh</button>
+                </div>
+
+                <!-- Products Section -->
+                <div class="storage-section">
+                    <h3>🌾 Products ({count})</h3>
+                    <div id="storageWarningProducts"></div>
+                    <div id="productsList">
+                        <p class="empty-state">Loading...</p>
+                    </div>
+                    <button class="btn delete-btn clear-all-btn" onclick="deleteAllProducts()" style="margin-top: 1rem;">🗑️ Delete All Products</button>
+                </div>
+
+                <!-- Orders Section -->
+                <div class="storage-section">
+                    <h3>📦 Orders ({count})</h3>
+                    <div id="storageWarningOrders"></div>
+                    <div id="ordersList">
+                        <p class="empty-state">Loading...</p>
+                    </div>
+                    <button class="btn delete-btn clear-all-btn" onclick="deleteAllOrders()" style="margin-top: 1rem;">🗑️ Delete All Orders</button>
+                </div>
+
+                <!-- Users Section -->
+                <div class="storage-section">
+                    <h3>👥 Users ({count})</h3>
+                    <div id="usersList">
+                        <p class="empty-state">Loading...</p>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="storage-section">
+                    <h3>⚙️ Storage Actions</h3>
+                    <button class="btn export-btn" onclick="exportAllData()">📥 Export All Data</button>
+                    <button class="btn delete-btn clear-all-btn" onclick="clearAllStorage()" style="background: #d32f2f;">🗑️ Clear ALL Data</button>
+                    <p style="margin-top: 1rem; color: #666; font-size: 0.9rem;">⚠️ Warning: These actions cannot be undone!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script src="dashboard-common.js"></script>
+    <script src="qr-utilities.js"></script>
+    <script>
+        async function refreshStorageInfo() {
+            // Wait for hybrid storage to be ready
+            if (storage && storage.initPromise) {
+                await storage.initPromise;
+            }
+
+            // Get storage information
+            const info = await storage.getStorageInfo();
+            
+            if (info) {
+                document.getElementById('storageSize').textContent = info.used;
+                const percent = parseFloat(info.percent);
+                document.getElementById('storageBar').style.width = percent + '%';
+                document.getElementById('storageBar').textContent = Math.round(percent) + '%';
+
+                // Update backend info
+                const backendText = storage.useIndexedDB ? 
+                    '✅ IndexedDB (50MB+ capacity)' : 
+                    '⚠️ localStorage (5-10MB limit)';
+                
+                document.getElementById('backendType').textContent = backendText;
+                document.getElementById('limit').textContent = storage.useIndexedDB ? '50' : '5';
+
+                if (percent > 80 && !storage.useIndexedDB) {
+                    document.getElementById('storageWarning').innerHTML = '<div class="warning">⚠️ Storage is over 80% full! Consider upgrading to IndexedDB for 50MB+ capacity. See STORAGE-UPGRADE.md</div>';
+                } else if (percent > 90 && !storage.useIndexedDB) {
+                    document.getElementById('storageWarning').innerHTML = '<div class="warning" style="background: #ffebee; border-color: #f44336; color: #c62828;">🔴 CRITICAL: Storage is over 90% full! You must upgrade to IndexedDB. See STORAGE-UPGRADE.md</div>';
+                }
+            }
+
+            loadDataCounts();
+        }
+
+        function loadDataCounts() {
+            // Products
+            try {
+                const productsJson = storage.getItem('products') || '[]';
+                const products = JSON.parse(productsJson);
+                const productsList = document.getElementById('productsList');
+                
+                if (products.length === 0) {
+                    productsList.innerHTML = '<p class="empty-state">No products stored</p>';
+                } else {
+                    productsList.innerHTML = products.map(p => `
+                        <div class="product-item">
+                            <div class="product-info">
+                                <p><strong>${p.name}</strong></p>
+                                <p>Created: ${new Date(p.createdAt).toLocaleDateString()}</p>
+                                <p>Size: ${(JSON.stringify(p).length / 1024).toFixed(2)} KB</p>
+                            </div>
+                            <button class="delete-btn" onclick="deleteProduct('${p.id}')">Delete</button>
+                        </div>
+                    `).join('');
+                }
+                
+                document.querySelectorAll('.storage-section h3')[0].textContent = `🌾 Products (${products.length})`;
+            } catch (err) {
+                console.error('Error loading products:', err);
+            }
+
+            // Orders
+            try {
+                const ordersJson = storage.getItem('orders') || '[]';
+                const orders = JSON.parse(ordersJson);
+                const ordersList = document.getElementById('ordersList');
+                
+                if (orders.length === 0) {
+                    ordersList.innerHTML = '<p class="empty-state">No orders stored</p>';
+                } else {
+                    ordersList.innerHTML = orders.map((o, idx) => `
+                        <div class="product-item">
+                            <div class="product-info">
+                                <p><strong>${o.productName}</strong></p>
+                                <p>Status: <span style="color: #666;">${o.status}</span></p>
+                                <p>Date: ${new Date(o.orderDate).toLocaleDateString()}</p>
+                            </div>
+                            <button class="delete-btn" onclick="deleteOrder(${idx})">Delete</button>
+                        </div>
+                    `).join('');
+                }
+                
+                document.querySelectorAll('.storage-section h3')[1].textContent = `📦 Orders (${orders.length})`;
+            } catch (err) {
+                console.error('Error loading orders:', err);
+            }
+
+            // Users
+            try {
+                const usersJson = storage.getItem('users') || '{}';
+                const users = JSON.parse(usersJson);
+                const userCount = Object.keys(users).length;
+                document.querySelectorAll('.storage-section h3')[2].textContent = `👥 Users (${userCount})`;
+            } catch (err) {
+                console.error('Error loading users:', err);
+            }
+        }
+
+        function deleteProduct(productId) {
+            if (!confirm('Delete this product?')) return;
+            
+            try {
+                const productsJson = storage.getItem('products') || '[]';
+                const products = JSON.parse(productsJson);
+                const filtered = products.filter(p => p.id !== productId);
+                storage.setItem('products', JSON.stringify(filtered));
+                showNotification('✅ Product deleted', 'success');
+                refreshStorageInfo();
+            } catch (err) {
+                showNotification('❌ Error deleting product', 'error');
+            }
+        }
+
+        function deleteOrder(index) {
+            if (!confirm('Delete this order?')) return;
+            
+            try {
+                const ordersJson = storage.getItem('orders') || '[]';
+                const orders = JSON.parse(ordersJson);
+                orders.splice(index, 1);
+                storage.setItem('orders', JSON.stringify(orders));
+                showNotification('✅ Order deleted', 'success');
+                refreshStorageInfo();
+            } catch (err) {
+                showNotification('❌ Error deleting order', 'error');
+            }
+        }
+
+        function deleteAllProducts() {
+            if (!confirm('Delete ALL products? This cannot be undone!')) return;
+            
+            try {
+                storage.setItem('products', JSON.stringify([]));
+                showNotification('✅ All products deleted', 'success');
+                refreshStorageInfo();
+            } catch (err) {
+                showNotification('❌ Error deleting products', 'error');
+            }
+        }
+
+        function deleteAllOrders() {
+            if (!confirm('Delete ALL orders? This cannot be undone!')) return;
+            
+            try {
+                storage.setItem('orders', JSON.stringify([]));
+                showNotification('✅ All orders deleted', 'success');
+                refreshStorageInfo();
+            } catch (err) {
+                showNotification('❌ Error deleting orders', 'error');
+            }
+        }
+
+        function exportAllData() {
+            try {
+                const data = {
+                    users: JSON.parse(storage.getItem('users') || '{}'),
+                    products: JSON.parse(storage.getItem('products') || '[]'),
+                    orders: JSON.parse(storage.getItem('orders') || '[]'),
+                    blockchain: JSON.parse(storage.getItem('blockchainLedger') || '[]'),
+                    wallet: JSON.parse(storage.getItem('wallet') || '{}'),
+                    exportDate: new Date().toISOString()
+                };
+
+                const dataStr = JSON.stringify(data, null, 2);
+                const dataBlob = new Blob([dataStr], { type: 'application/json' });
+                const url = URL.createObjectURL(dataBlob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = `yuva-backup-${new Date().toISOString().split('T')[0]}.json`;
+                link.click();
+                
+                showNotification('✅ Data exported successfully!', 'success');
+            } catch (err) {
+                showNotification('❌ Error exporting data', 'error');
+                console.error(err);
+            }
+        }
+
+        function clearAllStorage() {
+            if (!confirm('DELETE ALL DATA? This will clear everything and you will lose all user accounts, products, and orders!\n\nType "YES" to confirm.')) return;
+            
+            const confirm2 = prompt('Type "YES" to confirm deletion of ALL data:');
+            if (confirm2 !== 'YES') {
+                showNotification('Cancelled', 'info');
+                return;
+            }
+
+            try {
+                storage.clear();
+                localStorage.clear();
+                sessionStorage.clear();
+                showNotification('✅ All storage cleared! Page will reload.', 'success');
+                setTimeout(() => {
+                    location.reload();
+                }, 1500);
+            } catch (err) {
+                showNotification('❌ Error clearing storage', 'error');
+            }
+        }
+
+        // Initialize on load
+        document.addEventListener('DOMContentLoaded', refreshStorageInfo);
+    </script>
+</body>
+</html>
